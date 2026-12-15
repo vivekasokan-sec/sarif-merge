@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sarif-merge"
+version = "0.1.0"
+description = "Merge SARIF 2.1.0 results across security tools, with cross-tool dedup and baseline diff."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
+authors = [{ name = "Vivek Asokan" }]
+keywords = ["sarif", "security", "static-analysis", "code-scanning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = [
+    "ijson==3.6.0",
+    "jsonschema[format]==4.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy==2.4.1",
+    "pytest>=9.0.3",
+    "ruff==0.17.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/vivekasokan-sec/sarif-merge"
+Repository = "https://github.com/vivekasokan-sec/sarif-merge"
+Issues = "https://github.com/vivekasokan-sec/sarif-merge/issues"
+
+[project.scripts]
+sarif-merge = "sarif_merge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sarif_merge = ["py.typed", "data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["sarif_merge", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/sarif_merge/report.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["sarif_merge"]
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["ijson", "ijson.*", "jsonschema", "jsonschema.*"]
+ignore_missing_imports = true

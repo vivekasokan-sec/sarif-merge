@@ -1,0 +1,1415 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Acme SAST",
+          "rules": [
+            {
+              "id": "CUSTOM-PWD",
+              "shortDescription": {
+                "text": "Hardcoded password"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-798",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "CUSTOM-SQL-1",
+              "shortDescription": {
+                "text": "Unparameterized query"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89",
+                  "security"
+                ]
+              }
+            }
+          ],
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/acme-sast"
+        }
+      },
+      "automationDetails": {
+        "id": "sarif-merge/acme-sast",
+        "description": {
+          "text": "Merged by sarif-merge 0.1.0."
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CUSTOM-SQL-1",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Unparameterized query in the data access layer."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/db/dao.py"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 4,
+                  "endLine": 10,
+                  "endColumn": 24,
+                  "snippet": {
+                    "text": "query(user_id)"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "6279a48b9ace868ddcac9e9d12a926781d1e6fd2a9cfff0bbc294f801b889a90"
+          },
+          "correlationGuid": "d5e24c9a-f5da-5ce8-8e40-c7b446055a00",
+          "properties": {
+            "security-severity": "8.0",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "tool|acme sast|custom-sql-1|src/db/dao.py|10",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "baselineState": "new"
+        },
+        {
+          "ruleId": "CUSTOM-PWD",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Password is hardcoded in the bootstrap helper."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/auth/bootstrap.py"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 4,
+                  "endLine": 4,
+                  "endColumn": 24,
+                  "snippet": {
+                    "text": "password = \"EXAMPLE-NOT-A-PASSWORD\""
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "df0c863f1393ba64856450dc653810c2c16b12940429728067578fdaebca681d"
+          },
+          "correlationGuid": "e73fa26b-8f9e-56ab-8f25-a2ddcd7a4686",
+          "properties": {
+            "security-severity": "7.5",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "tool|acme sast|custom-pwd|src/auth/bootstrap.py|4",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "baselineState": "new"
+        }
+      ],
+      "properties": {
+        "sarif-merge": {
+          "version": "0.1.0",
+          "githubProfile": "display",
+          "omittedResults": 0,
+          "omittedRuns": [],
+          "trimmedLocations": 0,
+          "trimmedTags": 0,
+          "trimmedThreadFlowLocations": 0,
+          "strippedSnippets": false,
+          "strippedHelp": false,
+          "truncatedMessages": false,
+          "stillOverGzipLimit": false,
+          "limitsChecked": "2026-12-15",
+          "limitsDocument": "https://docs.github.com/en/code-security/reference/code-scanning/sarif-files/sarif-support"
+        }
+      }
+    },
+    {
+      "tool": {
+        "driver": {
+          "name": "Bandit",
+          "rules": [
+            {
+              "id": "B101",
+              "shortDescription": {
+                "text": "Assert used"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-703"
+                ]
+              }
+            },
+            {
+              "id": "B105",
+              "shortDescription": {
+                "text": "Possible hardcoded password"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-259",
+                  "security"
+                ]
+              }
+            }
+          ],
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/bandit"
+        }
+      },
+      "automationDetails": {
+        "id": "sarif-merge/bandit",
+        "description": {
+          "text": "Merged by sarif-merge 0.1.0."
+        }
+      },
+      "results": [
+        {
+          "ruleId": "B105",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/unrelated.py"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 5,
+                  "endLine": 70,
+                  "endColumn": 25,
+                  "snippet": {
+                    "text": "password = \"EXAMPLE-NOT-A-PASSWORD\""
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "f9cfa2ee35af17b72a2469826d50d4836bdf79619d4d1b0daf9d8800e35f97a6"
+          },
+          "correlationGuid": "3c9d188c-abb5-5747-8a5e-7cd1cc48d925",
+          "properties": {
+            "security-severity": "7.8",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "tool|bandit|b105|src/unrelated.py|70",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "deadbeefdeadbeefdeadbeefdeadbeef"
+          },
+          "baselineState": "new"
+        },
+        {
+          "ruleId": "B101",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Assert is used."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_orders.py"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 5,
+                  "endLine": 15,
+                  "endColumn": 25,
+                  "snippet": {
+                    "text": "assert user.is_admin"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "cb6dc190c1c898ed39ce94172e9fef2f4b31a617c439d1588d360c6466e6fa0c"
+          },
+          "correlationGuid": "fd51495f-a608-5d8d-a251-72221bf69c9e",
+          "properties": {
+            "security-severity": "2.0",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "low",
+              "primaryKey": "tool|bandit|b101|tests/test_orders.py|15",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "baselineState": "new"
+        }
+      ],
+      "properties": {
+        "sarif-merge": {
+          "version": "0.1.0",
+          "githubProfile": "display"
+        }
+      }
+    },
+    {
+      "tool": {
+        "driver": {
+          "name": "CodeQL",
+          "rules": [
+            {
+              "id": "py/command-line-injection",
+              "shortDescription": {
+                "text": "Command line built from user input"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-78",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "py/incomplete-url-substring-sanitization",
+              "shortDescription": {
+                "text": "URL substring is not a host check"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-20",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "py/path-injection",
+              "shortDescription": {
+                "text": "File path built from user input"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-22",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "py/sql-injection",
+              "shortDescription": {
+                "text": "SQL query built from user input"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "external/cwe/cwe-089",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "py/weak-sensitive-data-hashing",
+              "shortDescription": {
+                "text": "Weak hash over sensitive data"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-327",
+                  "security"
+                ]
+              }
+            }
+          ],
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/codeql"
+        }
+      },
+      "automationDetails": {
+        "id": "sarif-merge/codeql",
+        "description": {
+          "text": "Merged by sarif-merge 0.1.0."
+        }
+      },
+      "results": [
+        {
+          "ruleId": "py/command-line-injection",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "A command line is built from untrusted data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/ops/backup.py"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 3,
+                  "endLine": 64,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "os.system(cmd)"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "0eda238fdc9e7d0b629262f32391a78a5616fd8b5164bcd3bf73a4d250b6ace5"
+          },
+          "correlationGuid": "2fd4befb-dbcb-5c1b-8815-93024163ebd2",
+          "properties": {
+            "security-severity": "8.8",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "fam|command-injection|src/ops/backup.py|64",
+              "memberCount": 3,
+              "alsoFoundBy": [
+                {
+                  "tool": "Bandit",
+                  "ruleId": "B602",
+                  "file": "bandit.sarif",
+                  "resultIndex": 2
+                },
+                {
+                  "tool": "Semgrep OSS",
+                  "ruleId": "fixture.command-injection",
+                  "file": "semgrep.sarif",
+                  "resultIndex": 3
+                }
+              ]
+            }
+          },
+          "baselineState": "unchanged"
+        },
+        {
+          "ruleId": "py/sql-injection",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "This query is built from user input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/api/orders.py"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 3,
+                  "endLine": 42,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "execute(query)"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "0033040e191fcdcb38b215d58c50e18a732e7e76bd70905b473817ca45fcb6a8"
+          },
+          "correlationGuid": "46b6c2f4-c0de-540b-80cc-f8fe46594a66",
+          "properties": {
+            "security-severity": "8.5",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "fam|sql-injection|src/api/orders.py|42",
+              "memberCount": 5,
+              "alsoFoundBy": [
+                {
+                  "tool": "Bandit",
+                  "ruleId": "B608",
+                  "file": "bandit.sarif",
+                  "resultIndex": 0
+                },
+                {
+                  "tool": "Bandit",
+                  "ruleId": "B608-alias",
+                  "file": "bandit.sarif",
+                  "resultIndex": 4
+                },
+                {
+                  "tool": "Semgrep OSS",
+                  "ruleId": "fixture.sql-injection",
+                  "file": "semgrep.sarif",
+                  "resultIndex": 0
+                },
+                {
+                  "tool": "Semgrep OSS",
+                  "ruleId": "fixture.sql-injection",
+                  "file": "semgrep.sarif",
+                  "resultIndex": 9
+                }
+              ]
+            }
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "22222222222222222222222222222222"
+          },
+          "baselineState": "unchanged"
+        },
+        {
+          "ruleId": "py/sql-injection",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "This query is built from user input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/api/reports.py"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 3,
+                  "endLine": 89,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "execute(report_query)"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "e29cade8a547dc328fcef419d03c6950d7cad01cf2e3d6d44ec9b604dafcd1d5"
+          },
+          "correlationGuid": "d4b23e7e-b13f-5af6-b255-7f43716ace5f",
+          "properties": {
+            "security-severity": "8.0",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "fam|sql-injection|src/api/reports.py|89",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "baselineState": "new"
+        },
+        {
+          "ruleId": "py/sql-injection",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "This query is built from user input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/reports/export.py"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 3,
+                  "endLine": 30,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "audit.write(\"SELECT a FROM audit WHERE id=\" + user_id)"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "d908cd217d3dc3e116f6f3016b677c334c259d949b8e33a18b725c4a771db6c4"
+          },
+          "correlationGuid": "e6f3e3c3-a888-5054-988f-8376bc5f87b0",
+          "properties": {
+            "security-severity": "8.0",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "fam|sql-injection|src/reports/export.py|30",
+              "memberCount": 2,
+              "alsoFoundBy": [
+                {
+                  "tool": "Semgrep OSS",
+                  "ruleId": "fixture.sql-injection",
+                  "file": "semgrep.sarif",
+                  "resultIndex": 7
+                }
+              ]
+            }
+          },
+          "baselineState": "new"
+        },
+        {
+          "ruleId": "py/path-injection",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "A file path is built from user input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/files/download.py"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 3,
+                  "endLine": 33,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "open(base + \"/\" + name)"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "e942cd636b5fc2c4de9b7ba7444dfcb70f9294da1f35d7a2eab54f36db1d9c54"
+          },
+          "correlationGuid": "0fedf830-a730-53fd-8205-f428194fe870",
+          "properties": {
+            "security-severity": "7.0",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "tool|codeql|py/path-injection|src/files/download.py|33",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "baselineState": "new"
+        },
+        {
+          "ruleId": "py/weak-sensitive-data-hashing",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "A weak hash protects sensitive data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/auth/tokens.py"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 3,
+                  "endLine": 28,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "hashlib.md5(password)"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "a827ca3e2c3abd19670ca686d65e8798b8b9a3c7a237c5d2a19058f4cdb225bf"
+          },
+          "correlationGuid": "c78d6a04-a80e-54f5-9adc-305689309069",
+          "properties": {
+            "security-severity": "5.5",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "medium",
+              "primaryKey": "fam|weak-hash|src/auth/tokens.py|28",
+              "memberCount": 3,
+              "alsoFoundBy": [
+                {
+                  "tool": "Bandit",
+                  "ruleId": "B303",
+                  "file": "bandit.sarif",
+                  "resultIndex": 1
+                },
+                {
+                  "tool": "Semgrep OSS",
+                  "ruleId": "fixture.weak-hash",
+                  "file": "semgrep.sarif",
+                  "resultIndex": 2
+                }
+              ]
+            }
+          },
+          "baselineState": "unchanged"
+        },
+        {
+          "ruleId": "py/incomplete-url-substring-sanitization",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "A URL substring check is not a host check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/other.py"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 3,
+                  "endLine": 3,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "if \"viveka.lab\" in url:"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "89bdc4c4d7971e1d55dbf10b929b0317da3b9835225cbff6ce27843ac72bc611"
+          },
+          "correlationGuid": "934451e5-9f38-5a16-979b-cf7164451066",
+          "properties": {
+            "security-severity": "5.0",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "medium",
+              "primaryKey": "tool|codeql|py/incomplete-url-substring-sanitization|src/other.py|3",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "partialFingerprints": {
+            "primaryLocationLineHash": "deadbeefdeadbeefdeadbeefdeadbeef"
+          },
+          "baselineState": "new"
+        }
+      ],
+      "properties": {
+        "sarif-merge": {
+          "version": "0.1.0",
+          "githubProfile": "display"
+        }
+      }
+    },
+    {
+      "tool": {
+        "driver": {
+          "name": "Gitleaks",
+          "rules": [
+            {
+              "id": "aws-access-token",
+              "shortDescription": {
+                "text": "Cloud access token"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-798",
+                  "secret"
+                ]
+              }
+            },
+            {
+              "id": "generic-api-key",
+              "shortDescription": {
+                "text": "Generic API key"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-798",
+                  "secret"
+                ]
+              }
+            }
+          ],
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/gitleaks"
+        }
+      },
+      "automationDetails": {
+        "id": "sarif-merge/gitleaks",
+        "description": {
+          "text": "Merged by sarif-merge 0.1.0."
+        }
+      },
+      "results": [
+        {
+          "ruleId": "generic-api-key",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Generic API key in an environment file."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 1,
+                  "endLine": 3,
+                  "endColumn": 21,
+                  "snippet": {
+                    "text": "API_KEY=EXAMPLE-KEY-NOT-REAL"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "930ba63d38b43be6f5b944ca2c93b1bdf6a655ab6c2eb53a0701bb2e4f98a22e"
+          },
+          "correlationGuid": "807979ef-a06e-590a-8692-af1d520f655d",
+          "properties": {
+            "security-severity": "8.0",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "tool|gitleaks|generic-api-key|.env|3",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "baselineState": "new"
+        },
+        {
+          "ruleId": "aws-access-token",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Cloud access token in infrastructure code."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 1,
+                  "endLine": 12,
+                  "endColumn": 21,
+                  "snippet": {
+                    "text": "token = \"EXAMPLE-TOKEN-NOT-REAL\""
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "6c52946fe216044232d7291232d0e75f35cf2e594ae74622b9ab70dcf4f03e68"
+          },
+          "correlationGuid": "576f9cdc-72c8-5479-a5cd-41d4fe41a887",
+          "properties": {
+            "security-severity": "8.0",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "tool|gitleaks|aws-access-token|infra/main.tf|12",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "baselineState": "new"
+        }
+      ],
+      "properties": {
+        "sarif-merge": {
+          "version": "0.1.0",
+          "githubProfile": "display"
+        }
+      }
+    },
+    {
+      "tool": {
+        "driver": {
+          "name": "Semgrep OSS",
+          "rules": [
+            {
+              "id": "acme.custom.raw-query",
+              "shortDescription": {
+                "text": "Raw query in the data layer"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "fixture.generic-api-key",
+              "shortDescription": {
+                "text": "Generic API key"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-798",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "fixture.reflected-xss",
+              "shortDescription": {
+                "text": "Untrusted data in a template"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-79",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "fixture.sql-injection",
+              "shortDescription": {
+                "text": "Formatted SQL query"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "fixture.useless-assert",
+              "shortDescription": {
+                "text": "Assertion used as a check"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "maintainability"
+                ]
+              }
+            }
+          ],
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/semgrep"
+        }
+      },
+      "automationDetails": {
+        "id": "sarif-merge/semgrep-oss",
+        "description": {
+          "text": "Merged by sarif-merge 0.1.0."
+        }
+      },
+      "results": [
+        {
+          "ruleId": "fixture.sql-injection",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "String formatting is used to build a SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/api/reports.py"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 8,
+                  "endLine": 88,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "cursor.execute(f\"SELECT * FROM reports WHERE id = {report_id}\")"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "e989b6a0224ec209f48dbe2af27ed4c42a014a079a70271290d670bbe895eae7"
+          },
+          "correlationGuid": "d4a484a4-5179-52a0-b72c-69cdaab24443",
+          "properties": {
+            "security-severity": "8.0",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "fam|sql-injection|src/api/reports.py|88",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "baselineState": "new"
+        },
+        {
+          "ruleId": "fixture.generic-api-key",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "A generic API key is assigned in source."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/config/settings.py"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 8,
+                  "endLine": 8,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "API_KEY = \"EXAMPLE-KEY-NOT-REAL\""
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "979fd0773ea293adce5ccaab6cec7ca4445ea5c5c55db22cabef6982fee9b69f"
+          },
+          "correlationGuid": "54a25996-5c96-5708-9be8-0a6190c71730",
+          "properties": {
+            "security-severity": "8.0",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "tool|semgrep oss|fixture.generic-api-key|src/config/settings.py|8",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "baselineState": "new"
+        },
+        {
+          "ruleId": "acme.custom.raw-query",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "A raw query is built from request data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/db/dao.py"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 8,
+                  "endLine": 10,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "cursor.execute(\"SELECT * FROM accounts WHERE id=%s\" % user_id)"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "456c8241b38d24bfb8f71f74ec507ec91919c0718afadbf31fd606d32a053765"
+          },
+          "correlationGuid": "5b821e9c-92cc-5cc9-88e1-ad0d3a806134",
+          "properties": {
+            "security-severity": "8.0",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "tool|semgrep oss|acme.custom.raw-query|src/db/dao.py|10",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "baselineState": "new"
+        },
+        {
+          "ruleId": "fixture.reflected-xss",
+          "ruleIndex": 2,
+          "level": "warning",
+          "message": {
+            "text": "Untrusted data is passed into a Jinja2 template."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/web/templates.py"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 8,
+                  "endLine": 17,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "return render_template_string(body)"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "0dce032d09515eb26e4f0083e3c00016de2371f8d68a87c0a08b84c2568b48a3"
+          },
+          "correlationGuid": "0c040069-d755-5f76-bbfe-b3fb655a5807",
+          "properties": {
+            "security-severity": "6.5",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "medium",
+              "primaryKey": "fam|reflected-xss|src/web/templates.py|17",
+              "memberCount": 2,
+              "alsoFoundBy": [
+                {
+                  "tool": "CodeQL",
+                  "ruleId": "py/reflective-xss",
+                  "file": "codeql.sarif",
+                  "resultIndex": 1
+                }
+              ]
+            }
+          },
+          "baselineState": "updated"
+        },
+        {
+          "ruleId": "fixture.useless-assert",
+          "ruleIndex": 4,
+          "level": "note",
+          "message": {
+            "text": "This assertion is not a security check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_orders.py"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 8,
+                  "endLine": 15,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "assert user.is_admin"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "5f59db6f3fb6765ebc1d9bd448e22c2901c6dd02c0bbed814aaa77a4fd24c6b7"
+          },
+          "correlationGuid": "a170b4e0-6df8-5ab1-bb57-9a7fe4ba5001",
+          "properties": {
+            "security-severity": "0.0",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "note",
+              "primaryKey": "tool|semgrep oss|fixture.useless-assert|tests/test_orders.py|15",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "baselineState": "new"
+        }
+      ],
+      "properties": {
+        "sarif-merge": {
+          "version": "0.1.0",
+          "githubProfile": "display"
+        }
+      }
+    },
+    {
+      "tool": {
+        "driver": {
+          "name": "Trivy",
+          "rules": [
+            {
+              "id": "AVD-AWS-0086",
+              "shortDescription": {
+                "text": "Storage bucket allows public access"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-284",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "AVD-AWS-0132",
+              "shortDescription": {
+                "text": "Bucket logging is disabled"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              }
+            }
+          ],
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/trivy"
+        }
+      },
+      "automationDetails": {
+        "id": "sarif-merge/trivy",
+        "description": {
+          "text": "Merged by sarif-merge 0.1.0."
+        }
+      },
+      "results": [
+        {
+          "ruleId": "AVD-AWS-0086",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Storage bucket allows public access."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 1,
+                  "endLine": 55,
+                  "endColumn": 21,
+                  "snippet": {
+                    "text": "acl = \"public-read\""
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "e83e726bcffa1956a30afbfe996195af1043246312a44b348bdeb17d879bbfd0"
+          },
+          "correlationGuid": "1bb516cc-a886-5ee3-bd80-9a519f2d185f",
+          "properties": {
+            "security-severity": "7.5",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "high",
+              "primaryKey": "fam|public-bucket|infra/main.tf|55",
+              "memberCount": 2,
+              "alsoFoundBy": [
+                {
+                  "tool": "Checkov",
+                  "ruleId": "CKV_AWS_20",
+                  "file": "checkov.sarif",
+                  "resultIndex": 0
+                }
+              ]
+            }
+          },
+          "baselineState": "new"
+        },
+        {
+          "ruleId": "AVD-AWS-0132",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Bucket logging is disabled."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 1,
+                  "endLine": 91,
+                  "endColumn": 21,
+                  "snippet": {
+                    "text": "logging { }"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "44056a79bcc37f7ac14891ec5e2deaaef28b039ba0fdf2ff147ae298e6d0af8f"
+          },
+          "correlationGuid": "967b8850-a1c0-54a5-8473-e082a2668253",
+          "properties": {
+            "security-severity": "4.5",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "medium",
+              "primaryKey": "tool|trivy|avd-aws-0132|infra/main.tf|91",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "baselineState": "new"
+        }
+      ],
+      "properties": {
+        "sarif-merge": {
+          "version": "0.1.0",
+          "githubProfile": "display"
+        }
+      }
+    },
+    {
+      "tool": {
+        "driver": {
+          "name": "Checkov",
+          "rules": [
+            {
+              "id": "CKV_AWS_19",
+              "shortDescription": {
+                "text": "Storage bucket has no server-side encryption"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              }
+            }
+          ],
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/checkov"
+        }
+      },
+      "automationDetails": {
+        "id": "sarif-merge/checkov",
+        "description": {
+          "text": "Merged by sarif-merge 0.1.0."
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CKV_AWS_19",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Storage bucket has no server-side encryption."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 1,
+                  "endLine": 80,
+                  "endColumn": 21,
+                  "snippet": {
+                    "text": "server_side_encryption_configuration { }"
+                  }
+                }
+              }
+            }
+          ],
+          "fingerprints": {
+            "sarif-merge/v1": "49908244366c43c1a9f1e8e15540e63d093e0f057612743ee332b8d953a785e1"
+          },
+          "correlationGuid": "07a8e850-23d2-5f64-a5c0-90a073f61436",
+          "properties": {
+            "security-severity": "5.5",
+            "sarif-merge": {
+              "version": "0.1.0",
+              "severity": "medium",
+              "primaryKey": "tool|checkov|ckv_aws_19|infra/main.tf|80",
+              "memberCount": 1,
+              "alsoFoundBy": []
+            }
+          },
+          "baselineState": "new"
+        }
+      ],
+      "properties": {
+        "sarif-merge": {
+          "version": "0.1.0",
+          "githubProfile": "display"
+        }
+      }
+    }
+  ]
+}

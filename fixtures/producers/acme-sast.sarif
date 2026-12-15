@@ -1,0 +1,105 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Acme SAST",
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/acme-sast",
+          "rules": [
+            {
+              "id": "CUSTOM-SQL-1",
+              "shortDescription": {
+                "text": "Unparameterized query"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "CUSTOM-PWD",
+              "shortDescription": {
+                "text": "Hardcoded password"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-798",
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CUSTOM-SQL-1",
+          "level": "error",
+          "message": {
+            "text": "Unparameterized query in the data access layer."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/db/dao.py"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 4,
+                  "endLine": 10,
+                  "endColumn": 24,
+                  "snippet": {
+                    "text": "query(user_id)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "CUSTOM-PWD",
+          "level": "error",
+          "message": {
+            "text": "Password is hardcoded in the bootstrap helper."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/auth/bootstrap.py"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 4,
+                  "endLine": 4,
+                  "endColumn": 24,
+                  "snippet": {
+                    "text": "password = \"EXAMPLE-NOT-A-PASSWORD\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "7.5"
+          }
+        }
+      ]
+    }
+  ]
+}

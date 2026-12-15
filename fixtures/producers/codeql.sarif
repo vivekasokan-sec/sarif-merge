@@ -1,0 +1,373 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "CodeQL",
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/codeql",
+          "rules": [
+            {
+              "id": "py/sql-injection",
+              "shortDescription": {
+                "text": "SQL query built from user input"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "external/cwe/cwe-089",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "py/reflective-xss",
+              "shortDescription": {
+                "text": "User input written into HTML"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-79",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "py/weak-sensitive-data-hashing",
+              "shortDescription": {
+                "text": "Weak hash over sensitive data"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-327",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "py/command-line-injection",
+              "shortDescription": {
+                "text": "Command line built from user input"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-78",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "py/path-injection",
+              "shortDescription": {
+                "text": "File path built from user input"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-22",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "py/incomplete-url-substring-sanitization",
+              "shortDescription": {
+                "text": "URL substring is not a host check"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-20",
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "py/sql-injection",
+          "level": "error",
+          "message": {
+            "text": "This query is built from user input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "file:///github/workspace/src/api/orders.py"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 3,
+                  "endLine": 42,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "execute(query)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "22222222222222222222222222222222"
+          },
+          "properties": {
+            "security-severity": "8.5"
+          },
+          "codeFlows": [
+            {
+              "threadFlows": [
+                {
+                  "locations": [
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///github/workspace/src/api/orders.py"
+                          },
+                          "region": {
+                            "startLine": 40
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "location": {
+                        "physicalLocation": {
+                          "artifactLocation": {
+                            "uri": "file:///github/workspace/src/api/orders.py"
+                          },
+                          "region": {
+                            "startLine": 42
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "py/reflective-xss",
+          "level": "warning",
+          "message": {
+            "text": "User input is written into HTML without encoding."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/web/templates.py"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 3,
+                  "endLine": 17,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "html = body"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "6.0"
+          }
+        },
+        {
+          "ruleId": "py/weak-sensitive-data-hashing",
+          "level": "warning",
+          "message": {
+            "text": "A weak hash protects sensitive data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/auth/tokens.py"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 3,
+                  "endLine": 28,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "hashlib.md5(password)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "5.5"
+          }
+        },
+        {
+          "ruleId": "py/command-line-injection",
+          "level": "error",
+          "message": {
+            "text": "A command line is built from untrusted data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/ops/backup.py"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 3,
+                  "endLine": 64,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "os.system(cmd)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "8.8"
+          }
+        },
+        {
+          "ruleId": "py/path-injection",
+          "level": "error",
+          "message": {
+            "text": "A file path is built from user input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/files/download.py"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 3,
+                  "endLine": 33,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "open(base + \"/\" + name)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "7.0"
+          }
+        },
+        {
+          "ruleId": "py/sql-injection",
+          "level": "error",
+          "message": {
+            "text": "This query is built from user input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/api/reports.py"
+                },
+                "region": {
+                  "startLine": 89,
+                  "startColumn": 3,
+                  "endLine": 89,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "execute(report_query)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "py/sql-injection",
+          "level": "error",
+          "message": {
+            "text": "This query is built from user input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/reports/export.py"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 3,
+                  "endLine": 30,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "audit.write(\"SELECT a FROM audit WHERE id=\" + user_id)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "py/incomplete-url-substring-sanitization",
+          "level": "warning",
+          "message": {
+            "text": "A URL substring check is not a host check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/other.py"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 3,
+                  "endLine": 3,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "if \"viveka.lab\" in url:"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "deadbeefdeadbeefdeadbeefdeadbeef"
+          },
+          "properties": {
+            "security-severity": "5.0"
+          }
+        }
+      ]
+    }
+  ]
+}

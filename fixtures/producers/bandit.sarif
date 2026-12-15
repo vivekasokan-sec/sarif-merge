@@ -1,0 +1,285 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Bandit",
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/bandit",
+          "rules": [
+            {
+              "id": "B608",
+              "shortDescription": {
+                "text": "Possible SQL injection"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "B303",
+              "shortDescription": {
+                "text": "Use of an insecure hash"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-327",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "B602",
+              "shortDescription": {
+                "text": "subprocess with shell=True"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-78",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "B101",
+              "shortDescription": {
+                "text": "Assert used"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-703"
+                ]
+              }
+            },
+            {
+              "id": "B608-alias",
+              "shortDescription": {
+                "text": "Possible SQL injection, alternate id"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "B105",
+              "shortDescription": {
+                "text": "Possible hardcoded password"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-259",
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "B608",
+          "level": "error",
+          "message": {
+            "text": "Possible SQL injection via string-based query construction."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/api/orders.py"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 5,
+                  "endLine": 42,
+                  "endColumn": 25,
+                  "snippet": {
+                    "text": "cursor.execute(query)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "33333333333333333333333333333333"
+          },
+          "properties": {
+            "issue_severity": "HIGH"
+          }
+        },
+        {
+          "ruleId": "B303",
+          "level": "warning",
+          "message": {
+            "text": "Use of an insecure hash function."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/auth/tokens.py"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 5,
+                  "endLine": 28,
+                  "endColumn": 25,
+                  "snippet": {
+                    "text": "hashlib.md5(password)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "issue_severity": "MEDIUM"
+          }
+        },
+        {
+          "ruleId": "B602",
+          "level": "error",
+          "message": {
+            "text": "subprocess call with shell=True."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/ops/backup.py"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 5,
+                  "endLine": 64,
+                  "endColumn": 25,
+                  "snippet": {
+                    "text": "subprocess.Popen(cmd, shell=True)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "issue_severity": "HIGH"
+          }
+        },
+        {
+          "ruleId": "B101",
+          "level": "warning",
+          "message": {
+            "text": "Assert is used."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_orders.py"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 5,
+                  "endLine": 15,
+                  "endColumn": 25,
+                  "snippet": {
+                    "text": "assert user.is_admin"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "issue_severity": "LOW"
+          }
+        },
+        {
+          "ruleId": "B608-alias",
+          "level": "error",
+          "message": {
+            "text": "Possible SQL injection via string-based query construction."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/api/orders.py"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 6,
+                  "endLine": 42,
+                  "endColumn": 26,
+                  "snippet": {
+                    "text": "cursor.execute(query)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "33333333333333333333333333333333"
+          },
+          "properties": {
+            "issue_severity": "HIGH"
+          }
+        },
+        {
+          "ruleId": "B105",
+          "level": "error",
+          "message": {
+            "text": "Possible hardcoded password."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/unrelated.py"
+                },
+                "region": {
+                  "startLine": 70,
+                  "startColumn": 5,
+                  "endLine": 70,
+                  "endColumn": 25,
+                  "snippet": {
+                    "text": "password = \"EXAMPLE-NOT-A-PASSWORD\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "deadbeefdeadbeefdeadbeefdeadbeef"
+          },
+          "properties": {
+            "security-severity": "7.8"
+          }
+        }
+      ]
+    }
+  ]
+}

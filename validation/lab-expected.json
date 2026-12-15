@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-15",
+  "bandit_version": "1.9.4",
+  "semgrep_version": "1.189.0",
+  "semgrep_ruleset_sha256": "fe02c5825aed72db1cfd630f1c58c58e11ce12ab95fcaf92c98c90c81d908b76",
+  "pygoat": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+  "dvpwa": "4a8f4a43fafcc1b304f1b97d0f0a8dea755a7756",
+  "bandit_results": 132,
+  "semgrep_results": 61,
+  "default_findings": 141,
+  "starter_findings": 192,
+  "reviewed_pairs": 138,
+  "gold_same": 61,
+  "default": {
+    "predicted_pairs": 55,
+    "true_positive_pairs": 55,
+    "false_positive_pairs": 0,
+    "false_negative_pairs": 6,
+    "precision": 1.0,
+    "recall": 0.901639
+  },
+  "starter": {
+    "predicted_pairs": 1,
+    "true_positive_pairs": 1,
+    "false_positive_pairs": 0,
+    "false_negative_pairs": 60,
+    "precision": 1.0,
+    "recall": 0.016393
+  },
+  "hosts": [
+    "VIVEKA-CL1",
+    "VIVEKA-CL2",
+    "viveka-lab"
+  ]
+}

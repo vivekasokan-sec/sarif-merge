@@ -1,0 +1,403 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Semgrep OSS",
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/semgrep",
+          "rules": [
+            {
+              "id": "fixture.sql-injection",
+              "shortDescription": {
+                "text": "Formatted SQL query"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "fixture.reflected-xss",
+              "shortDescription": {
+                "text": "Untrusted data in a template"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-79",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "fixture.weak-hash",
+              "shortDescription": {
+                "text": "MD5 used as a password hash"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-327",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "fixture.command-injection",
+              "shortDescription": {
+                "text": "subprocess with shell=True"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-78",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "fixture.useless-assert",
+              "shortDescription": {
+                "text": "Assertion used as a check"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "maintainability"
+                ]
+              }
+            },
+            {
+              "id": "acme.custom.raw-query",
+              "shortDescription": {
+                "text": "Raw query in the data layer"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "fixture.generic-api-key",
+              "shortDescription": {
+                "text": "Generic API key"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-798",
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "fixture.sql-injection",
+          "level": "error",
+          "message": {
+            "text": "String formatting is used to build a SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/api/orders.py"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 8,
+                  "endLine": 42,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "cursor.execute(f\"SELECT id FROM orders WHERE id = {order_id}\")"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "11111111111111111111111111111111"
+          },
+          "properties": {
+            "security-severity": "8.2"
+          }
+        },
+        {
+          "ruleId": "fixture.reflected-xss",
+          "level": "warning",
+          "message": {
+            "text": "Untrusted data is passed into a Jinja2 template."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/web/templates.py"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 8,
+                  "endLine": 17,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "return render_template_string(body)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "6.5"
+          }
+        },
+        {
+          "ruleId": "fixture.weak-hash",
+          "level": "warning",
+          "message": {
+            "text": "MD5 is used where a password hash is expected."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/auth/tokens.py"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 8,
+                  "endLine": 28,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "digest = hashlib.md5(password).hexdigest()"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "fixture.command-injection",
+          "level": "error",
+          "message": {
+            "text": "subprocess is invoked with shell=True."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/ops/backup.py"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 8,
+                  "endLine": 64,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "subprocess.run(cmd, shell=True)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "fixture.useless-assert",
+          "level": "note",
+          "message": {
+            "text": "This assertion is not a security check."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_orders.py"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 8,
+                  "endLine": 15,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "assert user.is_admin"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "acme.custom.raw-query",
+          "level": "error",
+          "message": {
+            "text": "A raw query is built from request data."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/db/dao.py"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 8,
+                  "endLine": 10,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "cursor.execute(\"SELECT * FROM accounts WHERE id=%s\" % user_id)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "fixture.sql-injection",
+          "level": "error",
+          "message": {
+            "text": "String formatting is used to build a SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/api/reports.py"
+                },
+                "region": {
+                  "startLine": 88,
+                  "startColumn": 8,
+                  "endLine": 88,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "cursor.execute(f\"SELECT * FROM reports WHERE id = {report_id}\")"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "fixture.sql-injection",
+          "level": "error",
+          "message": {
+            "text": "String formatting is used to build a SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/reports/export.py"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 8,
+                  "endLine": 30,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "db.execute(\"SELECT a FROM invoices WHERE id=\" + user_id)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "fixture.generic-api-key",
+          "level": "error",
+          "message": {
+            "text": "A generic API key is assigned in source."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/config/settings.py"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 8,
+                  "endLine": 8,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "API_KEY = \"EXAMPLE-KEY-NOT-REAL\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "8.0"
+          }
+        },
+        {
+          "ruleId": "fixture.sql-injection",
+          "level": "error",
+          "message": {
+            "text": "String formatting is used to build a SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/api/./orders.py"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 12,
+                  "endLine": 42,
+                  "endColumn": 32,
+                  "snippet": {
+                    "text": "cursor.execute(f\"SELECT id FROM orders WHERE id = {order_id}\")"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "8.2"
+          }
+        }
+      ]
+    }
+  ]
+}

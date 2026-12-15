@@ -1,0 +1,18 @@
+name: Bug
+description: A crash, a wrong exit code, or a schema failure in sarif-merge
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the sarif-merge version, the command, and the exit code. Paste a synthetic SARIF file if you can. Do not paste a log from a private codebase.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true

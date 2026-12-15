@@ -1,0 +1,294 @@
+{
+  "description": "Human labels for the producer fixtures. A cluster is one underlying issue. Pairwise precision and recall use the pairs inside each cluster. Three clusters disagree with the default algorithm on purpose: reports.py is off by one line, dao.py uses rule ids that are not in the starter map, and export.py has two different SQL sinks on one line.",
+  "inputs": [
+    "../producers/semgrep.sarif",
+    "../producers/codeql.sarif",
+    "../producers/bandit.sarif",
+    "../producers/gitleaks.sarif",
+    "../producers/trivy.sarif",
+    "../producers/checkov.sarif",
+    "../producers/acme-sast.sarif"
+  ],
+  "clusters": [
+    {
+      "id": "sql-injection-orders",
+      "note": "Same f-string query. Paths differ by file URI, dot segment, and a Bandit rule alias that shares primaryLocationLineHash.",
+      "members": [
+        {
+          "file": "semgrep.sarif",
+          "runIndex": 0,
+          "resultIndex": 0
+        },
+        {
+          "file": "semgrep.sarif",
+          "runIndex": 0,
+          "resultIndex": 9
+        },
+        {
+          "file": "codeql.sarif",
+          "runIndex": 0,
+          "resultIndex": 0
+        },
+        {
+          "file": "bandit.sarif",
+          "runIndex": 0,
+          "resultIndex": 0
+        },
+        {
+          "file": "bandit.sarif",
+          "runIndex": 0,
+          "resultIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "reflected-xss-templates",
+      "note": "Same template sink.",
+      "members": [
+        {
+          "file": "semgrep.sarif",
+          "runIndex": 0,
+          "resultIndex": 1
+        },
+        {
+          "file": "codeql.sarif",
+          "runIndex": 0,
+          "resultIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "weak-hash-tokens",
+      "note": "MD5 over a password.",
+      "members": [
+        {
+          "file": "semgrep.sarif",
+          "runIndex": 0,
+          "resultIndex": 2
+        },
+        {
+          "file": "codeql.sarif",
+          "runIndex": 0,
+          "resultIndex": 2
+        },
+        {
+          "file": "bandit.sarif",
+          "runIndex": 0,
+          "resultIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "command-injection-backup",
+      "note": "shell=True on the backup command.",
+      "members": [
+        {
+          "file": "semgrep.sarif",
+          "runIndex": 0,
+          "resultIndex": 3
+        },
+        {
+          "file": "codeql.sarif",
+          "runIndex": 0,
+          "resultIndex": 3
+        },
+        {
+          "file": "bandit.sarif",
+          "runIndex": 0,
+          "resultIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "public-bucket-main-tf",
+      "note": "Public bucket ACL, two IaC tools.",
+      "members": [
+        {
+          "file": "trivy.sarif",
+          "runIndex": 0,
+          "resultIndex": 0
+        },
+        {
+          "file": "checkov.sarif",
+          "runIndex": 0,
+          "resultIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "sql-injection-reports-off-by-one",
+      "note": "Same report query, reported on line 88 and line 89. The default algorithm does not merge this.",
+      "members": [
+        {
+          "file": "semgrep.sarif",
+          "runIndex": 0,
+          "resultIndex": 6
+        },
+        {
+          "file": "codeql.sarif",
+          "runIndex": 0,
+          "resultIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "sql-injection-dao-unmapped",
+      "note": "Same raw query and CWE-89, but the rule ids are not in the starter map. The default algorithm does not merge this.",
+      "members": [
+        {
+          "file": "semgrep.sarif",
+          "runIndex": 0,
+          "resultIndex": 5
+        },
+        {
+          "file": "acme-sast.sarif",
+          "runIndex": 0,
+          "resultIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "assert-semgrep",
+      "note": "Maintainability assertion. Same line as Bandit B101, different issue.",
+      "members": [
+        {
+          "file": "semgrep.sarif",
+          "runIndex": 0,
+          "resultIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "assert-bandit",
+      "note": "Bandit B101 on the same line as the Semgrep assertion. Must stay split.",
+      "members": [
+        {
+          "file": "bandit.sarif",
+          "runIndex": 0,
+          "resultIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "settings-secret",
+      "note": "API key in application settings.",
+      "members": [
+        {
+          "file": "semgrep.sarif",
+          "runIndex": 0,
+          "resultIndex": 8
+        }
+      ]
+    },
+    {
+      "id": "path-download",
+      "note": "Path injection only CodeQL reported.",
+      "members": [
+        {
+          "file": "codeql.sarif",
+          "runIndex": 0,
+          "resultIndex": 4
+        }
+      ]
+    },
+    {
+      "id": "export-query-a",
+      "note": "Invoice query. Same line and sql-injection family as export-query-b, but a different sink. The default algorithm merges these.",
+      "members": [
+        {
+          "file": "semgrep.sarif",
+          "runIndex": 0,
+          "resultIndex": 7
+        }
+      ]
+    },
+    {
+      "id": "export-query-b",
+      "note": "Audit query on the same line as export-query-a.",
+      "members": [
+        {
+          "file": "codeql.sarif",
+          "runIndex": 0,
+          "resultIndex": 6
+        }
+      ]
+    },
+    {
+      "id": "url-substring-codeql",
+      "note": "Shares primaryLocationLineHash with the Bandit hardcoded-password result. Different tool, so it must stay split.",
+      "members": [
+        {
+          "file": "codeql.sarif",
+          "runIndex": 0,
+          "resultIndex": 7
+        }
+      ]
+    },
+    {
+      "id": "hardcoded-password-bandit",
+      "note": "Hardcoded password. The shared hash with CodeQL is a coincidence.",
+      "members": [
+        {
+          "file": "bandit.sarif",
+          "runIndex": 0,
+          "resultIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "gitleaks-dotenv",
+      "note": "API key in an env file.",
+      "members": [
+        {
+          "file": "gitleaks.sarif",
+          "runIndex": 0,
+          "resultIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "gitleaks-terraform",
+      "note": "Token in a Terraform file, different line from the bucket findings.",
+      "members": [
+        {
+          "file": "gitleaks.sarif",
+          "runIndex": 0,
+          "resultIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "trivy-logging",
+      "note": "Bucket logging, not the public ACL.",
+      "members": [
+        {
+          "file": "trivy.sarif",
+          "runIndex": 0,
+          "resultIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "checkov-encryption",
+      "note": "Missing encryption, different line from the public ACL.",
+      "members": [
+        {
+          "file": "checkov.sarif",
+          "runIndex": 0,
+          "resultIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "acme-password",
+      "note": "Hardcoded bootstrap password.",
+      "members": [
+        {
+          "file": "acme-sast.sarif",
+          "runIndex": 0,
+          "resultIndex": 1
+        }
+      ]
+    }
+  ]
+}

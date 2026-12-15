@@ -1,0 +1,11 @@
+bandit==1.9.4
+# Semgrep is not in this file. Semgrep 1.189.0, the newest release on PyPI
+# on 2026-12-15, pins mcp==1.29.0 and wcmatch~=8.3. No published release
+# accepts mcp>=1.30.0 or wcmatch>=11.2. `semgrep scan` execs pysemgrep, and
+# pysemgrep imports semgrep.commands.mcp at startup, so `pip uninstall mcp`
+# makes the scan fail. wcmatch 8.5.2 cannot stay either: pysemgrep
+# target_manager.py calls wcmatch.glob.globmatch with GLOBSTAR | DOTGLOB,
+# which is the CVE-2026-132276 path (affected <=11.1, patched in 11.2).
+# The lab runs the official image instead:
+# semgrep/semgrep@sha256:5884bd496a9a72a5f30c6660970c19ee1925b2ef9df24b677ca579e8e2de6b8f
+# (linux/amd64 manifest of tag 1.189.0, resolved 2026-12-15).

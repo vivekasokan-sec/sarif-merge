@@ -1,0 +1,31 @@
+sarif-merge
+Copyright 2026 Vivek Asokan
+
+This product includes an unmodified copy of the OASIS SARIF Version 2.1.0
+JSON schema (Errata 01), retrieved on 2026-12-15 from:
+
+https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json
+
+The copy is stored at src/sarif_merge/data/sarif-schema-2.1.0.json.
+The same notice is stored beside that file so the package ships it with the schema.
+
+Copyright © OASIS Open 2023. All Rights Reserved.
+
+The schema is distributed by OASIS with the SARIF Version 2.1.0 Plus Errata 01
+specification under the OASIS IPR Policy. It is included here so validation
+works without a network request. It is not covered by the Apache-2.0 license
+that applies to the rest of this repository. The file has not been modified.
+
+Specification:
+
+https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/sarif-v2.1.0-errata01-os-complete.html
+
+Copyright © OASIS Open 2023. All Rights Reserved. All capitalized terms in the following text have the meanings assigned to them in the OASIS Intellectual Property Rights Policy (the "OASIS IPR Policy"). The full Policy may be found at the OASIS website: https://www.oasis-open.org/policies-guidelines/ipr/. This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published, and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this section are included on all such copies and derivative works. However, this document itself may not be modified in any way, including by removing the copyright notice or references to OASIS, except as needed for the purpose of developing any document or deliverable produced by an OASIS Technical Committee (in which case the rules applicable to copyrights, as set forth in the OASIS IPR Policy, must be followed) or as required to translate it into languages other than English. The limited permissions granted above are perpetual and will not be revoked by OASIS or its successors or assigns.
+
+CWE names and identifiers
+
+CWE™ names and identifiers are used under the CWE Terms of Use, https://cwe.mitre.org/about/termsofuse.html: free to use for research, development and commercial purposes, on the condition that MITRE's copyright designation and the license are reproduced in any copy.
+
+The MITRE Corporation hereby grants you a non-exclusive, royalty-free license to use CWE for research, development, and commercial purposes. Any copy you make for such purposes is authorized on the condition that you reproduce MITRE's copyright designation and this license in any such copy.
+
+Copyright © 2006–2026, The MITRE Corporation.

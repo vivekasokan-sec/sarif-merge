@@ -1,0 +1,104 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Checkov",
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/checkov",
+          "rules": [
+            {
+              "id": "CKV_AWS_20",
+              "shortDescription": {
+                "text": "Storage bucket ACL allows public access"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-284",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "CKV_AWS_19",
+              "shortDescription": {
+                "text": "Storage bucket has no server-side encryption"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CKV_AWS_20",
+          "level": "error",
+          "message": {
+            "text": "Storage bucket ACL allows public access."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 1,
+                  "endLine": 55,
+                  "endColumn": 21,
+                  "snippet": {
+                    "text": "acl = \"public-read\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "7.2"
+          }
+        },
+        {
+          "ruleId": "CKV_AWS_19",
+          "level": "warning",
+          "message": {
+            "text": "Storage bucket has no server-side encryption."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 80,
+                  "startColumn": 1,
+                  "endLine": 80,
+                  "endColumn": 21,
+                  "snippet": {
+                    "text": "server_side_encryption_configuration { }"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "5.5"
+          }
+        }
+      ]
+    }
+  ]
+}

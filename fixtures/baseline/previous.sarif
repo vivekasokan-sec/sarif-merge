@@ -1,0 +1,250 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Semgrep OSS",
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/semgrep",
+          "rules": [
+            {
+              "id": "fixture.sql-injection",
+              "shortDescription": {
+                "text": "Formatted SQL query"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-89",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "fixture.reflected-xss",
+              "shortDescription": {
+                "text": "Untrusted data in a template"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-79",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "fixture.weak-hash",
+              "shortDescription": {
+                "text": "MD5 used as a password hash"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-327",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "fixture.command-injection",
+              "shortDescription": {
+                "text": "subprocess with shell=True"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-78",
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "fixture.sql-injection",
+          "level": "error",
+          "message": {
+            "text": "String formatting is used to build a SQL query."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/api/orders.py"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 8,
+                  "endLine": 42,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "cursor.execute(query)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": "baselineonly00000000000000000001"
+          },
+          "properties": {
+            "security-severity": "8.2"
+          }
+        },
+        {
+          "ruleId": "fixture.reflected-xss",
+          "level": "warning",
+          "message": {
+            "text": "Untrusted data is passed into a Jinja2 template."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/web/templates.py"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 8,
+                  "endLine": 17,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "return render_template_string(body)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "3.0"
+          }
+        },
+        {
+          "ruleId": "fixture.weak-hash",
+          "level": "warning",
+          "message": {
+            "text": "MD5 is used where a password hash is expected."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/auth/tokens.py"
+                },
+                "region": {
+                  "startLine": 28,
+                  "startColumn": 8,
+                  "endLine": 28,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "hashlib.md5(password)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "5.0"
+          }
+        },
+        {
+          "ruleId": "fixture.command-injection",
+          "level": "error",
+          "message": {
+            "text": "subprocess is invoked with shell=True."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/ops/backup.py"
+                },
+                "region": {
+                  "startLine": 64,
+                  "startColumn": 8,
+                  "endLine": 64,
+                  "endColumn": 28,
+                  "snippet": {
+                    "text": "subprocess.run(cmd, shell=True)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "8.0"
+          }
+        }
+      ]
+    },
+    {
+      "tool": {
+        "driver": {
+          "name": "CodeQL",
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/codeql",
+          "rules": [
+            {
+              "id": "py/path-injection",
+              "shortDescription": {
+                "text": "File path built from user input"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-22",
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "py/path-injection",
+          "level": "error",
+          "message": {
+            "text": "A file path is built from user input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/legacy/migrate.py"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 3,
+                  "endLine": 12,
+                  "endColumn": 23,
+                  "snippet": {
+                    "text": "open(base + \"/\" + name)"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "7.0"
+          }
+        }
+      ]
+    }
+  ]
+}

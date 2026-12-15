@@ -1,0 +1,10 @@
+{"version": 2, "width": 120, "height": 24, "timestamp": 1797332370, "env": {"SHELL": "/bin/bash", "TERM": "dumb"}, "title": "sarif-merge on viveka-lab"}
+[0.005239, "o", "viveka@viveka-lab:~$ sarif-merge --version\r\n"]
+[0.126313, "o", "sarif-merge 0.1.0\r\n"]
+[0.144003, "o", "\r\n"]
+[2.145648, "o", "viveka@viveka-lab:~$ sarif-merge merge fixtures/producers/*.sarif --baseline fixtures/baseline/previous.sarif --lab-label 'Vivek A · viveka-lab' -o /tmp/viveka-merged.sarif --md /tmp/viveka-summary.md --html /tmp/viveka-report.html && head -n 6 /tmp/viveka-summary.md\r\n"]
+[2.346079, "o", "# sarif-merge summary\r\n\r\nVivek A · viveka-lab\r\n\r\n32 input results from acme-sast.sarif, bandit.sarif, checkov.sarif, codeql.sarif, gitleaks.sarif, semgrep.sarif, trivy.sarif became 21 findings. GitHub profile display. Compared with a baseline: 1 fixed. Gzip size 4997 bytes.\r\n\r\n"]
+[2.346231, "o", "\r\n"]
+[4.34722, "o", "viveka@viveka-lab:~$ sarif-merge eval fixtures/labelled/clusters.json\r\n"]
+[4.517426, "o", "gold_pairs 20\r\npredicted_pairs 19\r\ntrue_positive_pairs 18\r\nprecision 0.947368 (18/19)\r\nrecall 0.900000 (18/20)\r\nf1 0.923077\r\ngold_clusters 20\r\npredicted_clusters 21\r\nexact_cluster_matches 16\r\n"]
+[4.536002, "o", "\r\n"]

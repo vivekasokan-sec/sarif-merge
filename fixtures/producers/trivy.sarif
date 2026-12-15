@@ -1,0 +1,104 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Trivy",
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/trivy",
+          "rules": [
+            {
+              "id": "AVD-AWS-0086",
+              "shortDescription": {
+                "text": "Storage bucket allows public access"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "CWE-284",
+                  "security"
+                ]
+              }
+            },
+            {
+              "id": "AVD-AWS-0132",
+              "shortDescription": {
+                "text": "Bucket logging is disabled"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "AVD-AWS-0086",
+          "level": "error",
+          "message": {
+            "text": "Storage bucket allows public access."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 55,
+                  "startColumn": 1,
+                  "endLine": 55,
+                  "endColumn": 21,
+                  "snippet": {
+                    "text": "acl = \"public-read\""
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "7.5"
+          }
+        },
+        {
+          "ruleId": "AVD-AWS-0132",
+          "level": "warning",
+          "message": {
+            "text": "Bucket logging is disabled."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "infra/main.tf"
+                },
+                "region": {
+                  "startLine": 91,
+                  "startColumn": 1,
+                  "endLine": 91,
+                  "endColumn": 21,
+                  "snippet": {
+                    "text": "logging { }"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "4.5"
+          }
+        }
+      ]
+    }
+  ]
+}

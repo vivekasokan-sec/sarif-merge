@@ -1,0 +1,36 @@
+name: False positive
+description: Two findings that should have stayed apart were merged, or one issue was split
+title: "Dedup: "
+labels: ["false-positive"]
+body:
+  - type: input
+    id: rules
+    attributes:
+      label: Rule ids
+      description: The two rule ids, and the tool names.
+      placeholder: B608 and py/sql-injection
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Path and line
+      description: Use a fixture-style path. Do not include private source.
+      placeholder: src/api/orders.py:42
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Which way did it fail
+      options:
+        - Joined two different bugs
+        - Left one bug as two findings
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why they are the same issue, or why they are not
+    validations:
+      required: true

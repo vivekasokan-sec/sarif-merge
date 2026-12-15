@@ -1,0 +1,61 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Example Tool",
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/example",
+          "rules": [
+            {
+              "id": "R1",
+              "shortDescription": {
+                "text": "Bad fingerprint"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "R1",
+          "level": "warning",
+          "message": {
+            "text": "Fingerprint value is not a string."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/bad.py"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 21,
+                  "snippet": {
+                    "text": "value = untrusted()"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "primaryLocationLineHash": 1
+          }
+        }
+      ]
+    }
+  ]
+}

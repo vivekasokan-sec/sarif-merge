@@ -1,0 +1,8 @@
+{
+  "families": {
+    "sql-injection": [
+      "CUSTOM-SQL-1",
+      "acme.custom.raw-query"
+    ]
+  }
+}

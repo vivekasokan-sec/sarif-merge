@@ -1,0 +1,61 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Example Tool",
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/example",
+          "rules": [
+            {
+              "id": "custom.unknown",
+              "shortDescription": {
+                "text": "Unknown severity word"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "custom.unknown",
+          "level": "warning",
+          "message": {
+            "text": "The tool used a severity word this merger does not know."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/unknown.py"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "endColumn": 21,
+                  "snippet": {
+                    "text": "value = 1"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "severity": "purple"
+          }
+        }
+      ]
+    }
+  ]
+}

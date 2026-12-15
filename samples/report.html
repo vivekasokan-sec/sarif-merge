@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-9snvvj+7G4sPL3riLEfzROOlH6Ly17wQMX1zkKxlbIQ='; script-src 'sha256-yW2behFjajgsX39yArZoeDKl45RPjhtER1C+5VqGYVE='; base-uri 'none'; form-action 'none'">
+<title>sarif-merge report</title>
+<style>body { margin: 0; background: #f7f6f3; color: #1c1b19; font: 15px/1.45 ui-sans-serif, system-ui, sans-serif; }
+main { box-sizing: border-box; max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 1.4rem; font-weight: 600; margin: 0 0 8px; }
+h2 { font-size: 1rem; font-weight: 600; margin: 28px 0 8px; }
+.meta { color: #44403c; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.counts span { border: 1px solid #d9d4cc; background: #fff; padding: 4px 8px; }
+form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 12px 0 16px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; }
+select, input { font: inherit; padding: 4px 6px; background: #fff; border: 1px solid #d9d4cc; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; min-width: 960px; border-collapse: collapse; background: #fff; table-layout: fixed; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #e7e2da; overflow-wrap: anywhere; }
+th { font-size: 0.8rem; }
+code, .loc { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }
+pre { white-space: pre-wrap; margin: 6px 0 0; font: 0.85rem/1.4 ui-monospace, Menlo, monospace; }
+.sev { font-weight: 600; }
+tr[data-severity="critical"] .sev { color: #8f1d1d; }
+tr[data-severity="high"] .sev { color: #9a3412; }
+tr[data-severity="medium"] .sev { color: #854d0e; }
+tr[data-severity="low"] .sev { color: #365314; }
+</style>
+</head>
+<body>
+<main>
+<h1>sarif-merge report</h1>
+<p class="meta">32 input results from acme-sast.sarif, bandit.sarif, checkov.sarif, codeql.sarif, gitleaks.sarif, semgrep.sarif, trivy.sarif became 21 findings. GitHub profile display. Compared with a baseline: 1 fixed. Gzip size 4905 bytes.</p>
+<div class="counts"><span>critical 0</span><span>high 15</span><span>medium 5</span><span>low 1</span><span>note 1</span><span>none 0</span></div>
+<h2>Findings</h2>
+<noscript><p>Row filtering uses the script in this file. The table below is complete without it.</p></noscript>
+<form>
+<label>Severity
+<select id="severity">
+<option value="">All severities</option>
+<option>critical</option><option>high</option><option>medium</option>
+<option>low</option><option>note</option><option>none</option>
+</select></label>
+<label>Tool <select id="tool"><option value="">All tools</option><option value="Acme SAST">Acme SAST</option><option value="Bandit">Bandit</option><option value="Checkov">Checkov</option><option value="CodeQL">CodeQL</option><option value="Gitleaks">Gitleaks</option><option value="Semgrep OSS">Semgrep OSS</option><option value="Trivy">Trivy</option></select></label>
+<label>State
+<select id="state">
+<option value="">All states</option>
+<option>new</option><option>unchanged</option><option>updated</option>
+<option>fixed</option><option>n/a</option>
+</select></label>
+<label>Text <input id="query" type="search"></label>
+</form>
+<div class="table-wrap">
+<table>
+<caption>Merged findings</caption>
+<thead><tr>
+<th>Severity</th><th>State</th><th>Tool</th><th>Rule</th><th>Location</th><th>Message</th><th>Also found by</th>
+</tr></thead>
+<tbody>
+<tr data-severity="high" data-tool="Gitleaks" data-state="new"><td class="sev">high</td><td>new</td><td>Gitleaks</td><td><code>generic-api-key</code> (CWE-798)</td><td class="loc">.env:3:1</td><td>Generic API key in an environment file.<pre>API_KEY=EXAMPLE-KEY-NOT-REAL</pre></td><td></td></tr>
+<tr data-severity="high" data-tool="Gitleaks" data-state="new"><td class="sev">high</td><td>new</td><td>Gitleaks</td><td><code>aws-access-token</code> (CWE-798)</td><td class="loc">infra/main.tf:12:1</td><td>Cloud access token in infrastructure code.<pre>token = "EXAMPLE-TOKEN-NOT-REAL"</pre></td><td></td></tr>
+<tr data-severity="high" data-tool="Trivy" data-state="new"><td class="sev">high</td><td>new</td><td>Trivy</td><td><code>AVD-AWS-0086</code> (CWE-284)</td><td class="loc">infra/main.tf:55:1</td><td>Storage bucket allows public access.<pre>acl = "public-read"</pre></td><td>Checkov CKV_AWS_20</td></tr>
+<tr data-severity="high" data-tool="CodeQL" data-state="unchanged"><td class="sev">high</td><td>unchanged</td><td>CodeQL</td><td><code>py/sql-injection</code> (CWE-89)</td><td class="loc">src/api/orders.py:42:3</td><td>This query is built from user input.<pre>execute(query)</pre></td><td>Bandit B608, Bandit B608-alias, Semgrep OSS fixture.sql-injection</td></tr>
+<tr data-severity="high" data-tool="Semgrep OSS" data-state="new"><td class="sev">high</td><td>new</td><td>Semgrep OSS</td><td><code>fixture.sql-injection</code> (CWE-89)</td><td class="loc">src/api/reports.py:88:8</td><td>String formatting is used to build a SQL query.<pre>cursor.execute(f"SELECT * FROM reports WHERE id = {report_id}")</pre></td><td></td></tr>
+<tr data-severity="high" data-tool="CodeQL" data-state="new"><td class="sev">high</td><td>new</td><td>CodeQL</td><td><code>py/sql-injection</code> (CWE-89)</td><td class="loc">src/api/reports.py:89:3</td><td>This query is built from user input.<pre>execute(report_query)</pre></td><td></td></tr>
+<tr data-severity="high" data-tool="Acme SAST" data-state="new"><td class="sev">high</td><td>new</td><td>Acme SAST</td><td><code>CUSTOM-PWD</code> (CWE-798)</td><td class="loc">src/auth/bootstrap.py:4:4</td><td>Password is hardcoded in the bootstrap helper.<pre>password = "EXAMPLE-NOT-A-PASSWORD"</pre></td><td></td></tr>
+<tr data-severity="high" data-tool="Semgrep OSS" data-state="new"><td class="sev">high</td><td>new</td><td>Semgrep OSS</td><td><code>fixture.generic-api-key</code> (CWE-798)</td><td class="loc">src/config/settings.py:8:8</td><td>A generic API key is assigned in source.<pre>API_KEY = "EXAMPLE-KEY-NOT-REAL"</pre></td><td></td></tr>
+<tr data-severity="high" data-tool="Acme SAST" data-state="new"><td class="sev">high</td><td>new</td><td>Acme SAST</td><td><code>CUSTOM-SQL-1</code> (CWE-89)</td><td class="loc">src/db/dao.py:10:4</td><td>Unparameterized query in the data access layer.<pre>query(user_id)</pre></td><td></td></tr>
+<tr data-severity="high" data-tool="Semgrep OSS" data-state="new"><td class="sev">high</td><td>new</td><td>Semgrep OSS</td><td><code>acme.custom.raw-query</code> (CWE-89)</td><td class="loc">src/db/dao.py:10:8</td><td>A raw query is built from request data.<pre>cursor.execute("SELECT * FROM accounts WHERE id=%s" % user_id)</pre></td><td></td></tr>
+<tr data-severity="high" data-tool="CodeQL" data-state="new"><td class="sev">high</td><td>new</td><td>CodeQL</td><td><code>py/path-injection</code> (CWE-22)</td><td class="loc">src/files/download.py:33:3</td><td>A file path is built from user input.<pre>open(base + "/" + name)</pre></td><td></td></tr>
+<tr data-severity="high" data-tool="CodeQL" data-state="fixed"><td class="sev">high</td><td>fixed</td><td>CodeQL</td><td><code>py/path-injection</code> (CWE-22)</td><td class="loc">src/legacy/migrate.py:12:3</td><td>A file path is built from user input.<pre>open(base + "/" + name)</pre></td><td></td></tr>
+<tr data-severity="high" data-tool="CodeQL" data-state="unchanged"><td class="sev">high</td><td>unchanged</td><td>CodeQL</td><td><code>py/command-line-injection</code> (CWE-78)</td><td class="loc">src/ops/backup.py:64:3</td><td>A command line is built from untrusted data.<pre>os.system(cmd)</pre></td><td>Bandit B602, Semgrep OSS fixture.command-injection</td></tr>
+<tr data-severity="high" data-tool="CodeQL" data-state="new"><td class="sev">high</td><td>new</td><td>CodeQL</td><td><code>py/sql-injection</code> (CWE-89)</td><td class="loc">src/reports/export.py:30:3</td><td>This query is built from user input.<pre>audit.write("SELECT a FROM audit WHERE id=" + user_id)</pre></td><td>Semgrep OSS fixture.sql-injection</td></tr>
+<tr data-severity="high" data-tool="Bandit" data-state="new"><td class="sev">high</td><td>new</td><td>Bandit</td><td><code>B105</code> (CWE-259)</td><td class="loc">src/unrelated.py:70:5</td><td>Possible hardcoded password.<pre>password = "EXAMPLE-NOT-A-PASSWORD"</pre></td><td></td></tr>
+<tr data-severity="medium" data-tool="Checkov" data-state="new"><td class="sev">medium</td><td>new</td><td>Checkov</td><td><code>CKV_AWS_19</code></td><td class="loc">infra/main.tf:80:1</td><td>Storage bucket has no server-side encryption.<pre>server_side_encryption_configuration { }</pre></td><td></td></tr>
+<tr data-severity="medium" data-tool="Trivy" data-state="new"><td class="sev">medium</td><td>new</td><td>Trivy</td><td><code>AVD-AWS-0132</code></td><td class="loc">infra/main.tf:91:1</td><td>Bucket logging is disabled.<pre>logging { }</pre></td><td></td></tr>
+<tr data-severity="medium" data-tool="CodeQL" data-state="unchanged"><td class="sev">medium</td><td>unchanged</td><td>CodeQL</td><td><code>py/weak-sensitive-data-hashing</code> (CWE-327)</td><td class="loc">src/auth/tokens.py:28:3</td><td>A weak hash protects sensitive data.<pre>hashlib.md5(password)</pre></td><td>Bandit B303, Semgrep OSS fixture.weak-hash</td></tr>
+<tr data-severity="medium" data-tool="CodeQL" data-state="new"><td class="sev">medium</td><td>new</td><td>CodeQL</td><td><code>py/incomplete-url-substring-sanitization</code> (CWE-20)</td><td class="loc">src/other.py:3:3</td><td>A URL substring check is not a host check.<pre>if "viveka.lab" in url:</pre></td><td></td></tr>
+<tr data-severity="medium" data-tool="Semgrep OSS" data-state="updated"><td class="sev">medium</td><td>updated</td><td>Semgrep OSS</td><td><code>fixture.reflected-xss</code> (CWE-79)</td><td class="loc">src/web/templates.py:17:8</td><td>Untrusted data is passed into a Jinja2 template.<pre>return render_template_string(body)</pre></td><td>CodeQL py/reflective-xss</td></tr>
+<tr data-severity="low" data-tool="Bandit" data-state="new"><td class="sev">low</td><td>new</td><td>Bandit</td><td><code>B101</code> (CWE-703)</td><td class="loc">tests/test_orders.py:15:5</td><td>Assert is used.<pre>assert user.is_admin</pre></td><td></td></tr>
+<tr data-severity="note" data-tool="Semgrep OSS" data-state="new"><td class="sev">note</td><td>new</td><td>Semgrep OSS</td><td><code>fixture.useless-assert</code></td><td class="loc">tests/test_orders.py:15:8</td><td>This assertion is not a security check.<pre>assert user.is_admin</pre></td><td></td></tr>
+</tbody>
+</table>
+</div>
+
+</main>
+<script>(function () {
+  var severity = document.getElementById("severity");
+  var tool = document.getElementById("tool");
+  var state = document.getElementById("state");
+  var query = document.getElementById("query");
+  var rows = document.querySelectorAll("tbody tr");
+  function apply() {
+    var wantedSeverity = severity.value;
+    var wantedTool = tool.value;
+    var wantedState = state.value;
+    var needle = query.value.trim().toLowerCase();
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var text = (row.textContent || "").toLowerCase();
+      var show = (wantedSeverity === "" || row.getAttribute("data-severity") === wantedSeverity)
+        && (wantedTool === "" || row.getAttribute("data-tool") === wantedTool)
+        && (wantedState === "" || row.getAttribute("data-state") === wantedState)
+        && (needle === "" || text.indexOf(needle) !== -1);
+      row.hidden = !show;
+    }
+  }
+  severity.addEventListener("change", apply);
+  tool.addEventListener("change", apply);
+  state.addEventListener("change", apply);
+  query.addEventListener("input", apply);
+})();
+</script>
+</body>
+</html>

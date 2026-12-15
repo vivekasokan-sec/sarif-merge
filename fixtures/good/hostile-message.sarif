@@ -1,0 +1,61 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Acme \"SAST\" <tool>",
+          "version": "0.0.0-fixture",
+          "informationUri": "https://viveka.lab/tools/hostile",
+          "rules": [
+            {
+              "id": "rule\"><b>",
+              "shortDescription": {
+                "text": "Hostile text"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "rule\"><b>",
+          "level": "error",
+          "message": {
+            "text": "<script>alert(1)</script>"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hostile.py"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1,
+                  "endLine": 2,
+                  "endColumn": 21,
+                  "snippet": {
+                    "text": "</script><script>alert(2)</script>"
+                  }
+                }
+              }
+            }
+          ],
+          "properties": {
+            "security-severity": "8.0"
+          }
+        }
+      ]
+    }
+  ]
+}
