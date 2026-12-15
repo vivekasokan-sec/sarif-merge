@@ -2,7 +2,7 @@
 
 This is the rebuild of the lab that produced [VALIDATION.md](../VALIDATION.md). The date of that run is 2026-12-15.
 
-Vivek A built a 3-machine lab: `VIVEKA-CL1` is a client that runs Bandit, `VIVEKA-CL2` is a client that runs Semgrep, and `viveka-lab` is the workstation that merges the logs. `VIVEKA-CL1` and `viveka-lab` are hostname namespaces on one Ubuntu 24.04.5 workstation, set with `unshare`. `VIVEKA-CL2` is the hostname of the official Semgrep container on that same workstation. They are not separate computers, and they share one kernel. The name `viveka.lab` appears in the sample fixture URIs. No DNS server was started.
+I built a 3-machine lab: `VIVEKA-CL1` is a client that runs Bandit, `VIVEKA-CL2` is a client that runs Semgrep, and `viveka-lab` is the workstation that merges the logs. `VIVEKA-CL1` and `viveka-lab` are hostname namespaces on one Ubuntu 24.04.5 workstation, set with `unshare`. `VIVEKA-CL2` is the hostname of the official Semgrep container on that same workstation. They are not separate computers, and they share one kernel. The name `viveka.lab` appears in the sample fixture URIs. No DNS server was started.
 
 ```mermaid
 flowchart LR

@@ -2,7 +2,7 @@
 
 ## Test lab
 
-Vivek A built a 3-machine lab: `VIVEKA-CL1` is a client that runs Bandit 1.9.4, `VIVEKA-CL2` is a client that runs Semgrep OSS 1.189.0, and `viveka-lab` is the workstation that runs sarif-merge 0.1.0. `VIVEKA-CL1` and `viveka-lab` are hostname namespaces on one workstation. `VIVEKA-CL2` is the hostname of the official Semgrep container on that same workstation. They are not separate computers. `hostname` prints that machine's name. The operator prompt on the merge workstation is `viveka@viveka-lab:~$`. Sample fixture links use the name `viveka.lab`. No DNS server was started.
+I built a 3-machine lab: `VIVEKA-CL1` is a client that runs Bandit 1.9.4, `VIVEKA-CL2` is a client that runs Semgrep OSS 1.189.0, and `viveka-lab` is the workstation that runs sarif-merge 0.1.0. `VIVEKA-CL1` and `viveka-lab` are hostname namespaces on one workstation. `VIVEKA-CL2` is the hostname of the official Semgrep container on that same workstation. They are not separate computers. `hostname` prints that machine's name. The operator prompt on the merge workstation is `viveka@viveka-lab:~$`. Sample fixture links use the name `viveka.lab`. No DNS server was started.
 
 ```mermaid
 flowchart LR
@@ -96,7 +96,7 @@ The pair score uses same-line pairs of different rule ids, plus the three adjace
 
 The labelled fixtures, which are a different set, remain precision 0.947368 (18/19) and recall 0.900000 (18/20). That false-pair rate is 1/19. The lab did not change it.
 
-## What was missed, and why
+## Known gaps
 
 - **Default map.** The reviewed Bandit and Semgrep ids are included. 55 same-issue pairs join. The six misses are the adjacent-line statements. The map still requires the same start line. That is the same miss the fixtures record for lines 88 and 89.
 - **`--map starter`.** One pair matched: Bandit `B602` and Semgrep's `subprocess-shell-true` rule, same path and line, both in the `command-injection` family. The other 60 same-issue pairs use rule ids the short list does not have (hash algorithms, debug mode, bind-all interfaces, YAML load, eval, the Semgrep SQL rule, and Semgrep ids that only share a line with a Bandit id). `B324` is not in the starter `weak-hash` family. The fixture's weak-hash id is `fixture.weak-hash`. The lab's Semgrep MD5 rule id is a different string, and dotted ids are not split, so they do not collide by accident.

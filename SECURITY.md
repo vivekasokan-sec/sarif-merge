@@ -4,7 +4,7 @@
 
 ## Reporting
 
-Report a vulnerability in this tool through private vulnerability reporting on the repository once it is public. Describe the input that triggers it and the version you ran. Do not include a real SARIF log from a private codebase if a synthetic file will do.
+Report a vulnerability in this tool through private vulnerability reporting on the repository. Describe the input that triggers it and the version you ran. Do not include a real SARIF log from a private codebase if a synthetic file will do.
 
 ## What untrusted input can do
 

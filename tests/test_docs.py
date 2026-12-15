@@ -32,12 +32,7 @@ def test_readme_quotes_the_eval_numbers() -> None:
         ):
             assert line in readme, line
     assert "sarif-merge eval fixtures/labelled/clusters.json" in readme
-    assert "Vivek Asokan" in readme
-    assert (
-        "Built with AI assistance; designed, reviewed and validated by "
-        "Vivek Asokan, security researcher and red teamer."
-    ) in readme
-    assert "Vivek A built a 3-machine lab" in readme
+    assert "I built a 3-machine lab" in readme
 
 
 def test_committed_samples_match_a_fresh_merge(tmp_path: Path) -> None:

@@ -9,7 +9,7 @@ No. It reads SARIF files you already have. Bandit, Semgrep, and CodeQL are separ
 The usual reasons, in order:
 
 1. The rule ids are not in the same [equivalence](explained/equivalence.md) family. The default map is the reviewed Bandit and Semgrep list. It joined 55 of 61 same-issue pairs on the lab. `--map starter` is the short list and joined 1 of those 61.
-2. The start lines differ, including by one. Adjacent lines stay apart. That is the default map's remaining six misses.
+2. The start lines differ, including by one. Adjacent lines stay apart. That accounts for the remaining unmatched pairs under the default map.
 3. The paths differ after normalisation. A bare filename such as `orders.py` is not treated as the same file as `/repo/src/orders.py`.
 
 Pass `--equivalence` with a JSON file after you have read the two rules and decided they are the same bug class. An id in that file replaces the selected map for that id.

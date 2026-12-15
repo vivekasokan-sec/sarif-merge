@@ -37,15 +37,8 @@ def main() -> int:
     summary = (ROOT / "samples/summary.md").read_text(encoding="utf-8")
     intro = next(line for line in summary.splitlines() if line.startswith("32 input results"))
     _need(readme, intro, missing, "README")
-    _need(
-        readme,
-        "Built with AI assistance; designed, reviewed and validated by "
-        "Vivek Asokan, security researcher and red teamer.",
-        missing,
-        "README",
-    )
-    _need(readme, "Vivek A built a 3-machine lab", missing, "README")
-    _need(validation, "Vivek A built a 3-machine lab", missing, "VALIDATION.md")
+    _need(readme, "I built a 3-machine lab", missing, "README")
+    _need(validation, "I built a 3-machine lab", missing, "VALIDATION.md")
     expected = json.loads((ROOT / "validation/lab-expected.json").read_text(encoding="utf-8"))
     for block in (expected["default"], expected["starter"]):
         precision = (

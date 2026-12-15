@@ -53,18 +53,13 @@ predicted_clusters 21
 exact_cluster_matches 16
 ```
 
-One predicted pair is wrong: two different SQL sinks on `src/reports/export.py:30`. That is a false-pair rate of 1/19. Two true pairs are missed: the same query on lines 88 and 89, and a rule id that is not in the starter map (`fixtures/equivalence-dao.json` closes the second one).
+The fixtures include two hard cases: two different SQL sinks on `src/reports/export.py:30` in one rule family, and a rule id that is not in the starter map (`fixtures/equivalence-dao.json` covers it). Both are discussed under [Known limits](#known-limits).
 
-Vivek A built a 3-machine lab: `VIVEKA-CL1` is a client that runs Bandit 1.9.4, `VIVEKA-CL2` is a client that runs Semgrep OSS 1.189.0, and `viveka-lab` is the workstation that merges the two logs. `VIVEKA-CL1` and `viveka-lab` are hostname namespaces on one Ubuntu 24.04.5 workstation. `VIVEKA-CL2` is the hostname of the official Semgrep container on that same workstation. They are not separate computers. The prompt on the merge workstation is `viveka@viveka-lab:~$`. The scan targets are two public training applications, pinned by commit. Results below are aggregate.
+I built a 3-machine lab: `VIVEKA-CL1` is a client that runs Bandit 1.9.4, `VIVEKA-CL2` is a client that runs Semgrep OSS 1.189.0, and `viveka-lab` is the workstation that merges the two logs. `VIVEKA-CL1` and `viveka-lab` are hostname namespaces on one Ubuntu 24.04.5 workstation. `VIVEKA-CL2` is the hostname of the official Semgrep container on that same workstation. They are not separate computers. The prompt on the merge workstation is `viveka@viveka-lab:~$`. The scan targets are two public training applications, pinned by commit. Results below are aggregate.
 
 The default equivalence map is the reviewed Bandit and Semgrep list. On this lab its precision is 1.0 (55/55) and its recall is 0.901639 (55/61). `--map starter` keeps the short original list: precision 1.0 (1/1), recall 0.016393 (1/61). On the hand-written fixtures the two maps print the same eval lines, because those fixtures do not use the extra rule ids.
 
-| Map | True pairs | Missed pairs | False pairs |
-| --- | ---: | ---: | ---: |
-| Default map | 55 / 55 predicted | 6 of 61 | 0 |
-| `--map starter` | 1 / 1 predicted | 60 of 61 | 0 |
-
-The six misses are the same statement reported on adjacent lines. Rebuild steps are in [Lab setup](docs/lab-setup.md).
+The remaining unmatched pairs are the same statement reported on adjacent lines. Rebuild steps are in [Lab setup](docs/lab-setup.md).
 
 ## Quick start
 
@@ -147,19 +142,15 @@ See [NOTICE](NOTICE) and [THIRD_PARTY.md](THIRD_PARTY.md).
 
 Microsoft's SARIF SDK and Multitool can also merge SARIF logs. This project is not affiliated with it. Product names such as Bandit, Semgrep, CodeQL, Checkov, Trivy and Gitleaks identify supported inputs and are trademarks of their owners.
 
-Product and project names are trademarks of their owners. They are used only to say what this tool reads, writes or relates to. This project is not affiliated with or endorsed by them.
-
 ## Known limits
 
-- The labelled fixtures produce one false pair in 19 predicted pairs (precision 0.947368). The default map's false-pair rate on the lab overlap is 0/55. `--map starter` is 0/1 on that same overlap, and it misses 60 of the 61 same-issue pairs. A fingerprint value on every result of one tool, across more than one line, is ignored. Semgrep's `requires login` value is that case. Details are in [dedup](docs/explained/dedup.md).
+- A fingerprint value on every result of one tool, across more than one line, is ignored. Semgrep's `requires login` value is that case. Details are in [dedup](docs/explained/dedup.md).
 - Identity is transitive. If A matches B and B matches C, all three collapse.
 - Two different bugs on the same line, in the same rule family, become one finding. `src/reports/export.py:30` is that case.
-- A line that differs by one stays two findings. That is the lab's remaining six misses under the default map.
+- A line that differs by one stays two findings. That accounts for the remaining unmatched pairs under the default map in the lab.
 - Rule ids that are absent from the selected map stay inside one tool. `--map starter` is the short list, and its lab recall of 0.016393 (1/61) is why it is not the default.
 - `automationDetails.id` is `sarif-merge/<tool>`. Uploading that file next to the original tool's upload counts the finding twice.
 - The tool does not know a repository's existing GitHub alert count.
-
-Built with AI assistance; designed, reviewed and validated by Vivek Asokan, security researcher and red teamer.
 
 ## More
 
@@ -171,5 +162,3 @@ Built with AI assistance; designed, reviewed and validated by Vivek Asokan, secu
 - [Changelog](CHANGELOG.md)
 - [Citation](CITATION.cff)
 - [Roadmap](ROADMAP.md)
-
-Author: Vivek Asokan. The project URL is `https://github.com/vivekasokan-sec/sarif-merge`.

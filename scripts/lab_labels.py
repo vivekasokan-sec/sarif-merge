@@ -1,6 +1,6 @@
 """Hand labels for the 2026-12-15 lab overlap.
 
-A pair is "same" only when Vivek A read the two findings as one issue.
+A pair is "same" only when I read the two findings as one issue.
 Pairs that share a line but name different issues are absent from SAME, so
 the scorer treats them as not the same. Off-by-one pairs are listed on their
 own because they are not on one line.
