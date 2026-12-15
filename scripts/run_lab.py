@@ -151,6 +151,8 @@ def _semgrep_container(rules: Path) -> None:
         "VIVEKA-CL2",
         "--user",
         f"{os.getuid()}:{os.getgid()}",
+        "--env",
+        "HOME=/tmp",
         "--network",
         "none",
         "-v",
