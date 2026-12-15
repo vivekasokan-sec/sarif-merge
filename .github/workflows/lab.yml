@@ -1,0 +1,31 @@
+name: Lab
+
+# Manual run of the lab rescan (make lab) on a GitHub-hosted runner, which has
+# Docker. It pulls the pinned Semgrep image and the two pinned training
+# applications, so it needs network access and takes a few minutes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install -c constraints.txt -e ".[dev]"
+          python -m pip install --require-hashes -r requirements-scanners.txt
+      - name: Allow hostname namespaces
+        # Ubuntu 24.04 runners block unprivileged user namespaces, which the lab uses for VIVEKA-CL1 and viveka-lab.
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+      - name: Lab rescan
+        run: make lab
